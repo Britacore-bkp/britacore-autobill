@@ -1,0 +1,14 @@
+import Link from "next/link";
+import { Plus, FileText, Download } from "lucide-react";
+import { invoices } from "@/lib/demo-data";
+import { money, shortDate } from "@/lib/format";
+import { StatusBadge } from "@/components/status-badge";
+
+export default function InvoicesPage() {
+  return <div className="space-y-6">
+    <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-xs font-medium text-brand">BILLING</p><h1 className="mt-2 text-2xl font-bold">Invoices</h1><p className="mt-1 text-sm text-muted">Billing requests, due dates and tax-invoice references.</p></div><Link href="/invoices/new" className="inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-xs font-semibold text-white"><Plus size={15}/>Create invoice</Link></div>
+    <div className="grid gap-3 sm:grid-cols-3"><div className="rounded-xl border border-line bg-white p-4"><p className="text-[11px] text-muted">Total listed</p><p className="mt-2 text-xl font-bold">{money(invoices.reduce((a,b)=>a+b.amount,0))}</p></div><div className="rounded-xl border border-line bg-white p-4"><p className="text-[11px] text-muted">Paid</p><p className="mt-2 text-xl font-bold text-emerald-700">{money(invoices.filter(x=>x.status==="Paid").reduce((a,b)=>a+b.amount,0))}</p></div><div className="rounded-xl border border-line bg-white p-4"><p className="text-[11px] text-muted">Outstanding</p><p className="mt-2 text-xl font-bold text-amber-700">{money(invoices.filter(x=>x.status==="Pending"||x.status==="Overdue").reduce((a,b)=>a+b.amount,0))}</p></div></div>
+    <div className="overflow-hidden rounded-2xl border border-line bg-white"><div className="overflow-x-auto"><table className="w-full min-w-[700px] text-left"><thead className="bg-canvas text-[10px] uppercase tracking-wider text-muted"><tr><th className="px-5 py-3">Reference</th><th className="px-5 py-3">Client / service</th><th className="px-5 py-3">Due date</th><th className="px-5 py-3">Amount</th><th className="px-5 py-3">Status</th><th className="px-5 py-3"></th></tr></thead><tbody>{invoices.map(i=><tr key={i.id} className="border-t border-line text-xs"><td className="px-5 py-4 font-semibold">{i.id}</td><td className="px-5 py-4"><p className="font-semibold">{i.client}</p><p className="mt-1 text-[10px] text-muted">{i.service}</p></td><td className="px-5 py-4 text-muted">{shortDate(i.dueDate)}</td><td className="px-5 py-4 font-semibold">{money(i.amount)}</td><td className="px-5 py-4"><StatusBadge status={i.status}/></td><td className="px-5 py-4"><button aria-label="Download invoice" className="rounded-lg p-2 text-muted hover:bg-canvas"><Download size={15}/></button></td></tr>)}</tbody></table></div></div>
+    <p className="flex items-center gap-2 text-[11px] text-muted"><FileText size={14}/>Sample records only. Tax invoice issuance must be handled through KRA eTIMS or an approved integration.</p>
+  </div>;
+}
