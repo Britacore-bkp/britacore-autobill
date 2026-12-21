@@ -2,31 +2,30 @@
 
 Internal billing, recurring-invoice and payment-reconciliation workspace for Britacore Solutions.
 
-## MVP foundation
-- Client and service billing workspace
-- Recurring billing configuration
-- Invoice and payment tracking
-- Email reminder workflow foundation
-- Expense and tax-record preparation
-- Kenyan Shilling (KES) defaults; configurable business identity
-
 ## Stack
-Next.js App Router, TypeScript, Tailwind CSS. Supabase, Resend, scheduled jobs, Daraja C2B and eTIMS integrations are planned behind server-side adapters.
+Next.js App Router, TypeScript, Tailwind CSS, Supabase Auth and Postgres.
 
-## Local development
-```bash
-npm install
-cp .env.example .env.local
-npm run dev
-```
-
-Open http://localhost:3000.
+## Supabase setup
+1. Create a Supabase project.
+2. In the SQL Editor, run migrations in order: `supabase/migrations/0001_initial_schema.sql`, then `supabase/migrations/0002_client_integrity.sql`.
+3. In Project Settings → API, copy the Project URL and anon/public key.
+4. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+5. In Supabase Authentication → URL Configuration, set the Site URL to your app URL and add local/preview/production redirect URLs.
+6. Start the app with `npm install` and `npm run dev`.
+7. Open `/login`, create the first account, confirm the email if confirmation is enabled, then sign in.
 
 ## Environment
-See `.env.example`. Never commit credentials. Supabase service-role keys and email/API secrets must only be used server-side.
+Never commit credentials. The Supabase anon key is designed for client use when Row Level Security is enabled. The service-role key must remain server-only and is not needed for this client-management milestone.
 
-## Important accounting boundary
-AutoBill is an operational billing and recordkeeping tool, not tax advice or a substitute for KRA eTIMS. A billing/proforma document is not represented as an eTIMS tax invoice. Record every business receipt and expense, regardless of payment account. Tax calculations are estimates pending review and annual filing.
+## Current functionality
+- Supabase email/password sign-up and sign-in.
+- Session refresh middleware.
+- Authenticated client directory backed by Postgres.
+- Create, edit and archive client records (archive retains billing history).
+- Row Level Security scopes client records to the authenticated owner.
 
-## Initial build status
-UI foundation and navigation are in place. Persistent database, authentication, PDF generation, email delivery, scheduled reminders, payment integrations and eTIMS integration remain to be implemented and tested before production use.
+## Accounting boundary
+AutoBill is an operational billing and recordkeeping tool, not tax advice or a substitute for KRA eTIMS. A billing/proforma document is not represented as an eTIMS tax invoice. Record every business receipt and expense, regardless of payment account.
+
+## Not yet implemented
+Invoice generation, subscriptions, PDF output, email delivery, scheduled reminders, M-Pesa reconciliation and eTIMS integration. This milestone has not yet been installed, built or runtime-tested.
