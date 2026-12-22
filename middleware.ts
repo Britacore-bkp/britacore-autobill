@@ -5,7 +5,13 @@ export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !anonKey) return response;
+  const pathname = request.nextUrl.pathname;
+  const isPublic = pathname === "/login" || pathname === "/auth/callback";
+
+  if (!url || !anonKey) {
+    if (!isPublic) return NextResponse.redirect(new URL("/login?error=Supabase%20is%20not%20configured", request.url));
+    return response;
+  }
 
   const supabase = createServerClient(url, anonKey, {
     cookies: {
@@ -17,7 +23,10 @@ export async function middleware(request: NextRequest) {
       },
     },
   });
-  await supabase.auth.getUser();
+
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user && !isPublic) return NextResponse.redirect(new URL("/login", request.url));
+  if (user && pathname === "/login") return NextResponse.redirect(new URL("/", request.url));
   return response;
 }
 
