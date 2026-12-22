@@ -12,7 +12,8 @@ Next.js App Router, TypeScript, Tailwind CSS, Supabase Auth and Postgres.
 4. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 5. In Supabase Authentication → URL Configuration, set the Site URL to your app URL and add local/preview/production redirect URLs.
 6. Start the app with `npm install` and `npm run dev`.
-7. Open `/login`, create the first account, confirm the email if confirmation is enabled, then sign in.
+7. Open `/login`, register your business name, email and password, then confirm your email. Add `http://localhost:3000/auth/callback` and your deployed `/auth/callback` URL to Supabase Authentication → URL Configuration → Redirect URLs.
+8. Sign in. Unauthenticated visitors are redirected to `/login`; successful sign-in opens the live dashboard.
 
 ## Environment
 Never commit credentials. The Supabase anon key is designed for client use when Row Level Security is enabled. The service-role key must remain server-only and is not needed for this client-management milestone.
