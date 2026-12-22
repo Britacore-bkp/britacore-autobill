@@ -8,16 +8,18 @@
 - [x] Demo data clearly labelled as illustrative
 
 ## Stage 2 — Core data (next)
-- [ ] Supabase schema, migrations and row-level security
-- [ ] Owner authentication and protected routes
-- [ ] Client CRUD and service catalogue
+- [x] Supabase schema, migrations and row-level security
+- [x] Owner authentication and protected routes
+- [x] Client CRUD
+- [ ] Service catalogue
 - [ ] Subscription schedules and idempotent billing-cycle generation
 - [ ] Invoice numbering and immutable invoice snapshots
 - [ ] Payment ledger and partial allocations
 
 ## Stage 3 — Delivery
 - [ ] PDF billing documents
-- [ ] Resend integration and verified sender
+- [x] Zoho Mail SMTP transport helper (Nodemailer; credentials from server environment)
+- [ ] Configure and test Zoho SMTP credentials and verified sender
 - [ ] Email templates and delivery logs
 - [ ] Scheduled reminders with retry and deduplication
 - [ ] Client-facing payment instructions
